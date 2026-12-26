@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Everything else is served without running any code
-    "run_worker_first": ["/loops/*", "/previews/*"]
+    "run_worker_first": ["/loops/*", "/previews/*", "/sounds/*"]
   },
   "observability": { "enabled": true }
 }

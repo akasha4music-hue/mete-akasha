@@ -8,7 +8,9 @@ import cumbus from '../assets/photos/cumbus.jpg';
 import percussion from '../assets/photos/percussion.jpg';
 import electronics from '../assets/photos/electronics.jpg';
 
-interface Instrument { en: string; tr: string; photo?: ImageMetadata; at?: string; heardOn: string; hidden?: boolean }
+interface Instrument { en: string; tr: string; photo?: ImageMetadata; at?: string; heardOn: string; hidden?: boolean;
+  /** A short phrase on this instrument, in public/sounds. Example: sound: 'piano.m4a' */
+  sound?: string }
 
 const songs = '[SONG TITLES]';
 const all: Instrument[] = [

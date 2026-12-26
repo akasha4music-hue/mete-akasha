@@ -31,6 +31,9 @@ ${site.launched ? '' : '  X-Robots-Tag: noindex, nofollow, noarchive\n'}
 
 /previews/*
   Cache-Control: public, max-age=86400
+
+/sounds/*
+  Cache-Control: public, max-age=86400
 `;
 
 export default defineConfig({
