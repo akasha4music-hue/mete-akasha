@@ -1,16 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
-import Slot from '../../components/Slot.astro';
+import Film from '../../components/Film.astro';
+import Txt from '../../components/Txt.astro';
 import { href, languages, readLang, translate } from '../../lib/i18n';
-import { instruments } from '../../lib/instruments';
-import { getWorks } from '../../lib/works';
+import { getWorks, loopSrc, stillOf } from '../../lib/works';
 import hero from '../../assets/photos/home-santur.jpg';
 import stage from '../../assets/photos/stage-landscape.jpg';
 export const getStaticPaths = () => languages;
 const lang = readLang(Astro.params.lang);
 const t = translate(lang);
-const works = await getWorks();
+const [newest, ...others] = await getWorks();
+if (!newest) throw new Error('Home needs at least one release');
+const listen = href(lang, `/works/${newest.id}/`);
 ---
 <Base lang={lang} path="/" home title="Mete Akasha" description={t('Mete Akasha is a composer, producer, multi-instrumentalist and santur player. Listen to his releases, see his films and photographs, or book a concert.', 'Mete Akasha besteci, prodüktör, multi-enstrümantalist ve santur icracısıdır. Eserlerini dinleyin, filmlerini ve fotoğraflarını görün, konser için yazın.')}>
   <section class="hero">
@@ -26,40 +28,40 @@ const works = await getWorks();
           <text x="1340" y="708" text-anchor="start">{t('Strings', 'Teller')}</text>
         </g>
       </svg>
+      <a class="btn new" href="#new">{t('Hear the new release', 'Yeni eseri dinle')}</a>
     </div>
-    <p class="caption">{t('Photo', 'Fotoğraf')}: Tero Niskanen</p>
+    <p class="caption">{t('Photo', 'Fotoğraf')}: <Txt t={t('[TO CONFIRM: METE AKASHA OR TERO NISKANEN]', '[ONAYLANACAK: METE AKASHA VEYA TERO NISKANEN]')} /></p>
+  </section>
+
+  <section class="sec release" id="new">
+    <div class="split end heading">
+      <div><p class="soft">{t('New release', 'Yeni eser')}</p><h2 class="title" lang={newest.data.titleLang}>{newest.data.title}</h2></div>
+      <a class="btn" href={listen}>{t('Listen', 'Dinle')}</a>
+    </div>
+    <div class:list={['pair', !newest.data.loops && 'alone']}>
+      <a href={listen}><Pic src={newest.data.cover} alt={t(`Cover of ${newest.data.title}`, `${newest.data.title} kapağı`)} class="square" sizes="(max-width: 640px) 92vw, 62vw" max={1600} /></a>
+      {newest.data.loops > 0 && <Film lang={lang} src={loopSrc(newest)} still={stillOf(newest)} title={newest.data.title} />}
+    </div>
   </section>
 
   <section class="sec split end intro">
     <h2 class="big">{t('A santur reworked around the way he plays', 'Kendi çalışına göre yeniden biçimlendirdiği bir santur')}</h2>
     <div class="stack">
       <p class="soft">{t('By refining the santur’s construction, tuning and playing technique, he has developed a distinctive sound while preserving the instrument’s traditional character.', 'Santurun geleneksel karakterini koruyarak yapısını, akort sistemini ve çalım tekniğini geliştirmiş, kendine özgü bir tını elde etmiştir.')}</p>
-      <a class="btn" href={href(lang, '/instruments/')}>{t('See the instrument', 'Enstrümanı gör')}</a>
+      <a class="btn open" href={href(lang, '/instruments/')}>{t('See the instrument', 'Enstrümanı gör')}</a>
     </div>
   </section>
 
   <section class="sec">
     <div class="split base">
-      <h2 class="h2">{t('Latest works', 'Son eserler')}</h2>
-      <a class="under" href={href(lang, '/works/')}>{t(`All ${works.length} releases`, `${works.length} eserin tümü`)}</a>
+      <h2 class="h2">{t('More works', 'Diğer eserler')}</h2>
+      <a class="under" href={href(lang, '/works/')}>{t(`All ${others.length + 1} releases`, `${others.length + 1} eserin tümü`)}</a>
     </div>
     <ul class="latest">
-      {works.slice(0, 4).map((w) => (
+      {others.slice(0, 4).map((w) => (
         <li><a href={href(lang, `/works/${w.id}/`)}><Pic src={w.data.cover} alt="" class="square" sizes="(max-width: 700px) 45vw, 23vw" max={1080} /><span class="name" lang={w.data.titleLang}>{w.data.title}</span></a></li>
       ))}
     </ul>
-  </section>
-
-  <section class="sec" aria-label={t('Other instruments', 'Diğer enstrümanlar')}>
-    <ul class="others">
-      {instruments.map((x) => (
-        <li><a href={href(lang, '/instruments/')}>
-          {x.photo ? <Pic src={x.photo} alt="" at={x.at} class="r32" sizes="(max-width: 700px) 45vw, 31vw" max={1080} /> : <Slot class="r32" label={t(`${x.en}, photo to come`, `${x.tr}, fotoğraf eklenecek`)} />}
-          <span>{x[lang]}</span>
-        </a></li>
-      ))}
-    </ul>
-    <p class="soft measure after">{t('He builds the rest of the sound world in Ableton Live, then mixes and masters it in his own studio.', 'Ses dünyasının geri kalanını Ableton Live’da kuruyor, miks ve mastering’i kendi stüdyosunda yapıyor.')}</p>
   </section>
 
   <section class="sec full">
@@ -72,6 +74,9 @@ const works = await getWorks();
     <a class="btn" href={href(lang, '/work-with-me/')}>{t('Send an enquiry', 'Mesaj gönder')}</a>
   </section>
 </Base>
+<script>
+  import '../../scripts/release';
+</script>
 <style>
   .hero { position: relative; }
   h1 { padding: 0 var(--pad); margin-bottom: 20px; font: 200 clamp(38px, 11.6vw, 190px) / 1.05 var(--title); letter-spacing: -0.02em; }
@@ -79,13 +84,24 @@ const works = await getWorks();
   .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .labels { fill: var(--ivory); font: 21px var(--text); }
   .caption { padding: 0 var(--pad); }
+  .new { position: absolute; right: var(--pad); bottom: 9%; }
+  .heading { margin-bottom: 36px; }
+  .title { margin-top: 6px; font: 200 clamp(31px, 6.4vw, 84px) / 1.16 var(--title); letter-spacing: -0.02em; text-wrap: balance; }
+  .heading > div { flex: 1 1 560px; max-width: 1000px; min-width: 0; }
+  .heading .btn { min-width: 160px; }
+  .pair { display: grid; grid-template-columns: 16fr 9fr; gap: 20px; }
+  .pair.alone { grid-template-columns: minmax(0, 760px); }
   .big { max-width: 760px; }
   .intro .stack { flex: 0 1 360px; }
   .latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 220px), 1fr)); gap: 28px 20px; margin-top: 32px; }
-  .latest a, .others a { display: flex; flex-direction: column; gap: 12px; }
+  .latest a { display: flex; flex-direction: column; gap: 12px; }
   .latest .name { font-size: clamp(14px, 1.35vw, 17px); }
-  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 29vw, 420px)), 1fr)); gap: 32px 20px; }
-  .after { margin-top: 36px; }
   @media (min-width: 901px) { h1 { position: absolute; top: min(6vw, 116px); left: 0; z-index: 1; margin: 0; } }
-  @media (max-width: 600px) { .labels { font-size: 46px; } }
+  @media (max-width: 640px) {
+    .labels { font-size: 46px; }
+    .new { display: none; }
+    .heading > div { flex-basis: 100%; }
+    .heading .btn { width: 100%; }
+    .pair { grid-template-columns: 1fr; }
+  }
 </style>

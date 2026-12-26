@@ -8,13 +8,14 @@ import cumbus from '../assets/photos/cumbus.jpg';
 import percussion from '../assets/photos/percussion.jpg';
 import electronics from '../assets/photos/electronics.jpg';
 
-interface Instrument { en: string; tr: string; photo?: ImageMetadata; at?: string; heardOn: string }
+interface Instrument { en: string; tr: string; photo?: ImageMetadata; at?: string; heardOn: string; hidden?: boolean }
 
 const songs = '[SONG TITLES]';
-export const instruments: Instrument[] = [
+const all: Instrument[] = [
   { en: 'Piano', tr: 'Piyano', photo: piano, heardOn: 'U said we’d have breakfast tomorrow, Bent Times, Elsewhen' },
   { en: 'Electric guitar', tr: 'Elektro gitar', photo: guitar, at: '50% 45%', heardOn: songs },
-  { en: 'Bass guitar', tr: 'Bas gitar', heardOn: 'Mirror of Color' },
+  // Hidden until there is a photo: import it, add photo: bass, and remove hidden: true
+  { en: 'Bass guitar', tr: 'Bas gitar', heardOn: 'Mirror of Color', hidden: true },
   { en: 'Ukulele', tr: 'Ukulele', photo: ukulele, heardOn: 'Remembering to Remember' },
   { en: 'Kalimba', tr: 'Kalimba', photo: kalimba, heardOn: songs },
   { en: 'Mandolin', tr: 'Mandolin', photo: mandolin, heardOn: 'Mirror of Color, Remembering to Remember, Don’t Look Back' },
@@ -22,3 +23,5 @@ export const instruments: Instrument[] = [
   { en: 'Percussion', tr: 'Vurmalı çalgılar', photo: percussion, heardOn: songs },
   { en: 'Synthesiser, sampler and pedals', tr: 'Synthesizer, sampler ve pedallar', photo: electronics, heardOn: songs },
 ];
+
+export const instruments = all.filter((x) => !x.hidden);

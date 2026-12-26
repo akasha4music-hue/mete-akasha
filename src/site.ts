@@ -16,6 +16,7 @@ export const site = {
   links: {
     bandcamp: '',
     spotify: '',
+    appleMusic: '',
     youtube: '',
     instagram: '',
   },

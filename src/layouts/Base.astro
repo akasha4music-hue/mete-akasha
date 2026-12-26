@@ -13,13 +13,13 @@ import share from '../assets/photos/home-santur.jpg';
 interface Props { lang: Lang; path: string; title: string; description: string; picture?: ImageMetadata; home?: boolean }
 const { lang, path, title, description, picture = share, home = false } = Astro.props;
 const t = translate(lang);
+// Shop sits in the footer until there is something to buy, then it can move up here
 const nav = [
-  ['/instruments/', t('Instruments', 'Enstrümanlar')],
   ['/works/', t('Works', 'Eserler')],
+  ['/instruments/', t('Instruments', 'Enstrümanlar')],
   ['/photography/', t('Photography', 'Fotoğraf')],
   ['/film/', t('Film', 'Film')],
   ['/about/', t('About', 'Hakkında')],
-  ['/shop/', t('Shop', 'Mağaza')],
   ['/work-with-me/', t('Work with me', 'Birlikte çalışalım')],
 ] as const;
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
@@ -34,7 +34,7 @@ const at = (p: string) => new URL(p, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#1a1c1f" />
+    <meta name="theme-color" content="#1c1c1c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {!site.launched && <meta name="robots" content="noindex, nofollow, noarchive" />}
     {site.launched && (
@@ -69,10 +69,12 @@ const at = (p: string) => new URL(p, site.url).href;
     <footer>
       <MailForm lang={lang} id="news" label={t('New releases and signed prints, by email', 'Yeni eserler ve imzalı baskılar, e-posta ile')} button={t('Join', 'Katıl')} />
       <nav aria-label={t('Footer', 'Alt menü')}>
+        <a href={href(lang, '/shop/')}>{t('Shop', 'Mağaza')}</a>
         <a href={href(lang, '/live/')}>{t('Live', 'Konserler')}</a>
         <a href={href(lang, '/press-kit/')}>{t('Press kit', 'Basın dosyası')}</a>
         <Out to={site.links.bandcamp} label="Bandcamp" />
         <Out to={site.links.spotify} label="Spotify" />
+        <Out to={site.links.appleMusic} label="Apple Music" />
         <Out to={site.links.youtube} label="YouTube" />
         <Out to={site.links.instagram} label="Instagram" />
       </nav>
@@ -92,11 +94,11 @@ const at = (p: string) => new URL(p, site.url).href;
   .top nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
   .top nav a { padding: 10px 0; border-bottom: 1px solid transparent; }
   .top nav a.here { border-color: var(--brass); }
-  .lang { color: #a9abae; }
+  .lang { color: #ababab; }
   .home nav { width: 100%; }
   .home .lang { margin-left: auto; color: inherit; }
   @media (min-width: 901px) { .home { position: absolute; inset: 0 0 auto; z-index: 2; } }
-  @media (max-width: 640px) { .top nav { gap: 4px 20px; } .home .lang { margin-left: 0; color: #a9abae; } }
+  @media (max-width: 640px) { .top nav { gap: 4px 20px; } .home .lang { margin-left: 0; color: #ababab; } }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px 64px; margin-top: clamp(96px, 10vw, 144px); padding: 40px var(--pad) 32px; font-size: 15px; }
   footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
   footer nav a, .rights a { padding: 10px 0; }

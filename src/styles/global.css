@@ -1,12 +1,12 @@
 :root {
-  --ground: #1a1c1f;
-  --panel: #24272b;
-  --slot: #2e3236;
-  --line: #43474d;
-  --field: #76828a;
+  --ground: #1c1c1c;
+  --panel: #272727;
+  --slot: #313131;
+  --line: #474747;
+  --field: #808080;
   --ivory: #ece8e0;
-  --soft: #c4c5c7;
-  --quiet: #b1b3b6;
+  --soft: #c5c5c5;
+  --quiet: #b3b3b3;
   --brass: #dda24c;
   --pad: clamp(20px, 3vw, 40px);
   --title: 'Unbounded Variable', 'Unbounded', sans-serif;
