@@ -1,0 +1,20 @@
+---
+// A short silent film. It loads and plays only while it is on screen, and can always be stopped.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { translate, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; src: string; still: ImageMetadata; title: string; hidden?: boolean }
+const { lang, src, still, title, hidden } = Astro.props;
+const t = translate(lang);
+const poster = await getImage({ src: still, width: 720, quality: 78 });
+---
+<div class="film" data-film hidden={hidden}>
+  <video data-src={src} poster={poster.src} width="720" height="1280" muted loop playsinline preload="none" aria-label={t(`Silent film for ${title}`, `${title} için sessiz film`)}></video>
+  <button type="button" data-toggle data-play={t('Play film', 'Filmi oynat')} data-pause={t('Pause film', 'Filmi durdur')}>{t('Play film', 'Filmi oynat')}</button>
+</div>
+<style>
+  .film { position: relative; }
+  video { aspect-ratio: 9 / 16; object-fit: cover; background: var(--slot); }
+  button { position: absolute; left: 12px; bottom: 12px; min-height: 40px; padding: 4px 16px; border: 0; background: rgb(26 28 31 / 0.78); color: var(--ivory); font-size: 14px; }
+  button:hover { background: var(--ground); color: var(--brass); }
+</style>

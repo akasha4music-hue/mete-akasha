@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Pic from '../../../components/Pic.astro';
+import { href, languages, readLang, translate, withName } from '../../../lib/i18n';
+import { getWorks } from '../../../lib/works';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const works = await getWorks();
+const kinds = { album: t('Album', 'Albüm'), ep: 'EP', single: '' };
+const filters = [
+  ['all', t('All', 'Tümü')],
+  ['album', t('Albums and EPs', 'Albümler ve EP’ler')],
+  ['single', t('Singles', 'Tekliler')],
+  ['with', t('Collaborations', 'Ortak çalışmalar')],
+];
+---
+<Base lang={lang} path="/works/" title={t('Works', 'Eserler')} description={t('All releases by santur player and composer Mete Akasha, with 30-second previews, films and credits.', 'Santur icracısı ve besteci Mete Akasha’nın tüm eserleri: 30 saniyelik bölümler, filmler ve künyeler.')}>
+  <section class="sec first">
+    <div class="split end">
+      <h1 class="h1">{t('Works', 'Eserler')}</h1>
+      <div class="filters" role="group" aria-label={t('Show', 'Göster')} data-filters>
+        {filters.map(([id, label], i) => <button type="button" data-show={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+    </div>
+    <ul class="grid">
+      {works.map((w, i) => (
+        <li data-in={['all', w.data.kind === 'single' ? 'single' : 'album', w.data.with && 'with'].filter(Boolean).join(' ')}>
+          <a href={href(lang, `/works/${w.id}/`)}>
+            <Pic src={w.data.cover} alt="" class="square" sizes="(max-width: 640px) 45vw, 240px" max={720} first={i < 4} />
+            <span>
+              <span class="name" lang={w.data.titleLang}>{w.data.title}</span>
+              <span class="quiet small">{[kinds[w.data.kind], w.data.with && withName(lang, w.data.with)].filter(Boolean).join(', ')}</span>
+              {w.data.draft && <span class="small brass">{t('Not released yet', 'Henüz yayımlanmadı')}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-show]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll<HTMLElement>('[data-in]').forEach((item) => {
+        item.hidden = !item.dataset.in!.split(' ').includes(button.dataset.show!);
+      });
+    }),
+  );
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-bottom: 14px; }
+  .filters button { min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: #a9abae; }
+  .filters button:hover { color: var(--brass); }
+  .filters [aria-pressed='true'] { color: var(--ivory); border-color: var(--brass); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 16vw, 240px), 1fr)); gap: clamp(28px, 3.2vw, 44px) 20px; margin-top: 48px; }
+  .grid a, .grid a > span { display: flex; flex-direction: column; }
+  .grid a { gap: 14px; }
+  .name { font-size: clamp(13px, 1.2vw, 16px); }
+</style>

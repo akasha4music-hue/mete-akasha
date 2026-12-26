@@ -1,0 +1,1 @@
+That kid is me, temel insan duygularını ses ve doku üzerinden ele alan üç parçalık sinematik bir EP’dir. Bedensel ritimler ve akustik telli enstrümanlardan, çocuksu ve oyunbaz anlara; oradan da synth’ler ve ritüel davullarla örülen derin bir iç yolculuğa uzanır. Her parça bir şarkıdan çok bir sahne hissi verir.

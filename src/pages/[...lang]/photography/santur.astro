@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Pic from '../../../components/Pic.astro';
+import Txt from '../../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../../lib/i18n';
+import first from '../../../assets/santur-series/strings-1432.jpg';
+import a from '../../../assets/santur-series/strings-1438.jpg';
+import b from '../../../assets/santur-series/strings-1448.jpg';
+import c from '../../../assets/santur-series/strings-1429.jpg';
+import d from '../../../assets/santur-series/strings-1436.jpg';
+import e from '../../../assets/santur-series/strings-1435.jpg';
+import last from '../../../assets/santur-series/strings-1431.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const title = t('[TITLE]', '[FOTOĞRAFIN ADI]');
+const half = '(max-width: 700px) 92vw, 48vw';
+---
+<Base lang={lang} path="/photography/santur/" title={t('Santur, photo series', 'Santur, fotoğraf serisi')} picture={first} description={t('Santur: a photo series by Mete Akasha of the instrument’s strings, bridges and carved rosettes.', 'Santur: Mete Akasha’nın enstrümanın tellerini, eşiklerini ve oyma güllerini gösteren fotoğraf serisi.')}>
+  <section class="sec first">
+    <h1 class="h1">Santur</h1>
+    <div class="split base intro"><p class="lead"><Txt t={t('[ONE OR TWO SENTENCES BY METE ABOUT THE SERIES]', '[METE’DEN SERİ HAKKINDA BİR İKİ CÜMLE]')} /></p><span class="soft"><Txt t={t('[PLACE, YEAR]', '[YER, YIL]')} /></span></div>
+  </section>
+  <section class="sec near full"><Pic src={first} first alt={t('Santur strings bending over the bridges', 'Eşiklerin üzerinde kıvrılan santur telleri')} class="r32" /></section>
+  <section class="sec pair">
+    <figure><Pic src={a} alt={t('Bridges in two rows, seen from above', 'İki sıra eşik, yukarıdan')} class="r23" sizes={half} max={1600} /><figcaption><Txt t={title} /></figcaption></figure>
+    <figure><Pic src={b} alt={t('Strings in amber light', 'Kehribar ışıkta teller')} class="r23" sizes={half} max={1600} /><figcaption><Txt t={title} /></figcaption></figure>
+  </section>
+  <section class="sec"><figure class="mid"><Pic src={c} alt={t('Detail of the santur', 'Santurdan ayrıntı')} class="r32" sizes="(max-width: 860px) 92vw, 860px" max={1600} /><figcaption><Txt t={title} /></figcaption></figure></section>
+  <section class="sec pair uneven">
+    <figure><Pic src={d} alt={t('Detail of the santur', 'Santurdan ayrıntı')} class="r23" sizes={half} max={1080} /><figcaption><Txt t={title} /></figcaption></figure>
+    <figure><Pic src={e} alt={t('Strings and bridges in low light', 'Loş ışıkta teller ve eşikler')} class="r32" sizes="(max-width: 700px) 92vw, 62vw" max={1600} /><figcaption><Txt t={title} /></figcaption></figure>
+  </section>
+  <section class="sec full"><Pic src={last} alt={t('The whole soundboard of the santur with its carved rosettes', 'Oyma gülleriyle santurun göğsünün tamamı')} class="r169" /></section>
+  <section class="sec near split"><p class="soft measure">{t('Photographs © Mete Akasha. To license one for a book, magazine or website, write to him.', 'Fotoğraflar © Mete Akasha. Bir kitap, dergi veya web sitesinde kullanmak için kendisine yazın.')}</p><a class="btn open" href={href(lang, '/work-with-me/?about=other#enquiry')}>{t('Ask about a photograph', 'Fotoğraf için yazın')}</a></section>
+  <section class="sec"><a class="under" href={href(lang, '/photography/')}>{t('All photography', 'Tüm fotoğraflar')}</a></section>
+</Base>
+<style>
+  .intro { margin-top: 24px; }
+  .pair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px clamp(20px, 3vw, 40px); }
+  .pair figure { flex: 1 1 280px; }
+  .uneven figure:last-child { flex: 1.8 1 340px; }
+  @media (max-width: 480px) { .uneven figure:last-child { flex-basis: 100%; } }
+  .mid { margin: 0 auto; max-width: 860px; }
+  figcaption { margin-top: 12px; color: var(--soft); font-size: 15px; }
+</style>

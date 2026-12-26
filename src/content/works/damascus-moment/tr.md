@@ -1,0 +1,1 @@
+Antik kentin katmanlı tarihi ve Şam çeliğinin dayanıklılığından ilham alan bir dönüşüm yolculuğu. Bu parça, anlayış ve değişimin birleşimini araştırıyor ve dinleyicileri hayatın karmaşıklıklarını kucaklamaya ve yeni varoluş yollarını keşfetmeye davet ediyor.

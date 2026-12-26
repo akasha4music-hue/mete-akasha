@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Txt from '../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+import { biography } from '../../lib/biography';
+import portrait from '../../assets/photos/about-portrait.jpg';
+import piano from '../../assets/photos/story-piano.jpg';
+import band from '../../assets/photos/story-band.jpg';
+import guitar from '../../assets/photos/story-guitar.jpg';
+import street from '../../assets/photos/story-street.jpg';
+import stage from '../../assets/photos/story-stage.jpg';
+import gear from '../../assets/photos/gear.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const story = [
+  { src: piano, at: '50% 50%', alt: t('Mete as a boy at a keyboard', 'Mete çocukken klavye başında'), text: t('At the keyboard', 'Klavye başında') },
+  { src: band, at: '50% 30%', alt: t('Mete as a boy in a marching band uniform', 'Mete çocukken bando üniformasıyla'), text: t('In the marching band', 'Bandoda') },
+  { src: guitar, at: '50% 20%', alt: t('Mete as a young man with an electric guitar', 'Mete gençliğinde elektro gitarla'), text: t('With an electric guitar', 'Elektro gitarla') },
+  { src: street, at: '62% 50%', alt: t('Mete playing the santur in the street', 'Mete sokakta santur çalarken'), text: t('Playing in the street', 'Sokakta çalarken') },
+  { src: stage, at: '50% 40%', alt: t('Mete smiling on stage', 'Mete sahnede gülümserken'), text: t('On stage', 'Sahnede') },
+];
+const years = [
+  ['2004', t('Orders a santur from Tabriz and begins to change it to suit his own technique.', 'Tebriz’den bir santur sipariş eder ve onu kendi tekniğine göre değiştirmeye başlar.')],
+  ['2007', t('Plays santur on Mercan Dede’s album 800.', 'Mercan Dede’nin 800 albümünde santur çalar.')],
+  ['2009', t('Composes the music for the film The Choice.', 'The Choice filminin müziklerini besteler.')],
+  ['2010', t('Co-founds the groups Light in Babylon and ShantiJaz.', 'Light in Babylon ve ShantiJaz gruplarının kurucuları arasında yer alır.')],
+  ['2011', t('Santur for the television series Magnificent Century.', 'Muhteşem Yüzyıl dizisi için santur çalar.')],
+  [t('Now', 'Bugün'), t('Records, films and releases his own work as Mete Akasha.', 'Mete Akasha adıyla kendi eserlerini kaydeder, filme alır ve yayımlar.')],
+];
+---
+<Base lang={lang} path="/about/" title={t('About', 'Hakkında')} picture={portrait} description={t('Mete Akasha has played the piano since he was six, reworked his own santur, and records, mixes and films his music himself.', 'Altı yaşında piyanoya başlayan, kendi santurunu geliştiren Mete Akasha müziğini kendisi kaydediyor, miksliyor ve filme alıyor.')}>
+  <section class="sec first who">
+    <div class="pic"><Pic src={portrait} first alt={t('Mete Akasha behind his santur, head thrown back and hair flying', 'Mete Akasha santurunun başında, başı geride, saçları havada')} class="r23" sizes="(max-width: 800px) 92vw, 520px" max={1600} /><p class="caption">{t('Photo', 'Fotoğraf')}: <Txt t={t('[CREDIT]', '[FOTOĞRAFÇI]')} /></p></div>
+    <div class="text">
+      <h1 class="h1">{t('He plays it, records it, mixes it and films it', 'Çalıyor, kaydediyor, miksliyor ve filme alıyor')}</h1>
+      {biography[lang].map((p, i) => <p class={i === 0 ? 'lead' : 'soft measure'}>{p}</p>)}
+    </div>
+  </section>
+  <section class="sec"><ul class="story">{story.map((s) => <li><figure><Pic src={s.src} alt={s.alt} at={s.at} class="r34" sizes="(max-width: 700px) 45vw, 19vw" max={1080} /><figcaption class="soft">{s.text}</figcaption></figure></li>)}</ul></section>
+  <section class="sec"><ol class="rows years">{years.map(([a, b]) => <li><span class="name brass">{a}</span><span>{b}</span></li>)}</ol></section>
+  <section class="sec studio">
+    <Pic src={gear} alt={t('His sampler, synthesiser and effects pedals', 'Sampler’ı, synthesizer’ı ve efekt pedalları')} class="r32" sizes="(max-width: 800px) 92vw, 58vw" max={1600} />
+    <div class="stack"><h2 class="h2">{t('His own studio', 'Kendi stüdyosu')}</h2><p class="soft">{t('He built his own studio for both sound and image. He produces his music here, and shoots here as well as outdoors.', 'Hem ses hem görüntü için kendi stüdyosunu kurdu. Müziğini burada üretiyor, çekimlerini burada ve dış mekanda yapıyor.')}</p><a class="btn open" href={href(lang, '/work-with-me/')}>{t('Work with me', 'Birlikte çalışalım')}</a></div>
+  </section>
+</Base>
+<style>
+  .who, .studio { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px clamp(32px, 5vw, 72px); }
+  .pic { flex: 1 1 340px; max-width: 520px; }
+  .text { flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+  .h1 { font-size: clamp(30px, 4.5vw, 58px); line-height: 1.22; }
+  .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 200px), 1fr)); gap: 28px 12px; }
+  figcaption { margin-top: 12px; }
+  .years li { display: flex; flex-wrap: wrap; gap: 4px 40px; padding: 22px 0; font-size: 19px; }
+  .years .name { flex: 0 0 150px; font-size: 20px; line-height: 1.5; }
+  .years span:last-child { flex: 1 1 320px; }
+  .studio { align-items: center; }
+  .studio > :global(img) { flex: 1.5 1 420px; min-width: 0; }
+  .studio .stack { flex: 1 1 320px; }
+  @media (max-width: 480px) { .text, .studio > :global(img) { flex-basis: 100%; } }
+</style>

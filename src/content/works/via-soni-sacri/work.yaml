@@ -1,0 +1,21 @@
+title: "Via Soni Sacri"
+order: 16
+kind: single
+with: "Libero Reina"
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+length: "2:24"
+previewStart: "0:48"  # my choice, to confirm
+credits:
+  - role: music
+    name: "Mete Akasha, Libero Reina"
+# Remove this line when the credits are complete
+creditsIncomplete: true

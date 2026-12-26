@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Txt from '../../components/Txt.astro';
+import { biography } from '../../lib/biography';
+import { href, languages, readLang, translate, type Lang } from '../../lib/i18n';
+import portrait from '../../assets/photos/press-portrait.jpg';
+import stage from '../../assets/photos/stage-landscape.jpg';
+import santur from '../../assets/photos/press-santur.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const credit = t('[CREDIT]', '[FOTOĞRAFÇI]');
+const photos = [
+  { src: portrait, alt: t('Portrait of Mete seated on a rug, holding his mezrab', 'Mete’nin kilim üzerinde otururken, elinde mızraplarıyla portresi'), by: credit },
+  { src: stage, alt: t('Mete on stage', 'Mete sahnede'), by: 'Kaisa Keizars-Aron', broad: true },
+  { src: santur, alt: t('Mete holding his santur upright', 'Mete santurunu dik tutarken'), by: credit },
+];
+const files = [
+  [t('Biography', 'Biyografi'), t('English and Turkish, PDF', 'İngilizce ve Türkçe, PDF')],
+  [t('Technical rider', 'Teknik rider'), t('Stage plan and sound needs, PDF', 'Sahne planı ve ses gereksinimleri, PDF')],
+  [t('Album covers', 'Albüm kapakları'), t('All covers, JPEG', 'Tüm kapaklar, JPEG')],
+  [t('Name and lettering', 'İsim ve yazı'), t('For posters, SVG and PNG', 'Afişler için, SVG ve PNG')],
+];
+const waiting = t('[FILE TO COME]', '[DOSYA EKLENECEK]');
+const order: Lang[] = lang === 'tr' ? ['tr', 'en'] : ['en', 'tr'];
+const words = { en: { title: 'Biography', copy: 'Copy biography', done: 'Copied', fail: 'Could not copy. Select the text instead.' }, tr: { title: 'Biyografi', copy: 'Metni kopyala', done: 'Kopyalandı', fail: 'Kopyalanamadı. Metni seçerek kopyalayın.' } };
+---
+<Base lang={lang} path="/press-kit/" title={t('Press kit', 'Basın dosyası')} picture={stage} description={t('Biography in English and Turkish, press photographs, covers and technical rider for Mete Akasha.', 'Mete Akasha için İngilizce ve Türkçe biyografi, basın fotoğrafları, kapaklar ve teknik rider.')}>
+  <section class="sec first"><h1 class="h1">{t('Press kit', 'Basın dosyası')}</h1><p class="lead intro">{t('Everything a festival, journalist or curator needs. Free to use when you write about or present Mete Akasha.', 'Bir festivalin, gazetecinin veya küratörün ihtiyaç duyduğu her şey. Mete Akasha hakkında yazarken veya onu sunarken ücretsiz kullanabilirsiniz.')}</p></section>
+  <section class="sec near photos">{photos.map((p) => (
+    <figure class:list={[p.broad && 'broad']}><Pic src={p.src} alt={p.alt} class="tall" sizes={p.broad ? '(max-width: 700px) 92vw, 48vw' : '(max-width: 700px) 92vw, 25vw'} max={1600} /><figcaption class="split base"><span class="soft">{t('Photo', 'Fotoğraf')}: <Txt t={p.by} /></span><span><Txt t={waiting} /></span></figcaption></figure>
+  ))}</section>
+  <section class="sec bios">{order.map((l) => (
+    <div class="stack" lang={l}><h2 class="h2">{words[l].title}</h2><div class="stack soft" data-bio>{biography[l].map((p) => <p class="measure">{p}</p>)}</div><button type="button" class="btn open" data-copy data-done={words[l].done} data-fail={words[l].fail}>{words[l].copy}</button></div>
+  ))}</section>
+  <section class="sec"><h2 class="h2">{t('Files', 'Dosyalar')}</h2><ul class="rows files">{files.map(([a, b]) => <li><span class="name">{a}</span><span class="soft">{b}</span><span><Txt t={waiting} /></span></li>)}</ul></section>
+  <section class="sec"><h2 class="h2">{t('What people say', 'Ne dediler')}</h2><blockquote><Txt t={t('[ONE STRONG QUOTE FROM A REVIEW OR FESTIVAL]', '[BİR ELEŞTİRİDEN VEYA FESTİVALDEN GÜÇLÜ BİR ALINTI]')} /></blockquote><p class="soft from"><Txt t={t('[NAME, PUBLICATION, YEAR]', '[İSİM, YAYIN, YIL]')} /></p></section>
+  <section class="sec split"><h2 class="h2">{t('Interview or press question?', 'Röportaj veya basın sorusu mu var?')}</h2><a class="btn open" href={href(lang, '/work-with-me/?about=other#enquiry')}>{t('Contact Mete', 'Mete’ye yazın')}</a></section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const word = button.textContent;
+    button.addEventListener('click', async () => {
+      const text = [...button.parentElement!.querySelectorAll('[data-bio] p')].map((p) => p.textContent).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = button.dataset.done!;
+      } catch {
+        button.textContent = button.dataset.fail!;
+      }
+      setTimeout(() => (button.textContent = word), 2500);
+    });
+  });
+</script>
+<style>
+  .intro { margin-top: 24px; }
+  .photos { display: flex; flex-wrap: wrap; gap: 32px 20px; }
+  .photos figure { flex: 1 1 240px; min-width: 0; }
+  .photos .broad { flex: 1.9 1 300px; }
+  .photos :global(.tall) { height: clamp(320px, 44vw, 560px); }
+  figcaption { margin-top: 12px; gap: 4px 16px; }
+  .bios { display: flex; flex-wrap: wrap; gap: 48px clamp(32px, 5vw, 72px); }
+  .bios > div { flex: 1 1 340px; }
+  .files li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; padding: 18px 0; }
+  .files .name { flex: 1 1 280px; font-size: 20px; }
+  .files .soft { flex: 1 1 220px; }
+  blockquote { margin-top: 28px; max-width: 900px; font: 200 clamp(22px, 2.8vw, 36px) / 1.4 var(--title); }
+  .from { margin-top: 16px; }
+</style>

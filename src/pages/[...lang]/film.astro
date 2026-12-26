@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Slot from '../../components/Slot.astro';
+import Txt from '../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+import { pickWorks, stillOf } from '../../lib/works';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const films = await pickWorks('palimpsest-aevum', 'elsewhen', 'remembering-to-remember', 'for-the-miracle-blind', 'bent-times', 'mumbling-and-what', 'memory-reacher', 'mirror-of-color');
+const more = [t('[FILM TITLE TWO]', '[İKİNCİ FİLMİN ADI]'), t('[FILM TITLE THREE]', '[ÜÇÜNCÜ FİLMİN ADI]')];
+---
+<Base lang={lang} path="/film/" title="Film" picture={stillOf(films[0]!)} description={t('Short films by Mete Akasha for his own music, and his work as a film composer.', 'Mete Akasha’nın kendi müziği için çektiği kısa filmler ve film müziği çalışmaları.')}>
+  <section class="sec first"><h1 class="h1">Film</h1></section>
+  <section class="sec near">
+    <h2 class="h2">{t('Short films for the music', 'Müzik için kısa filmler')}</h2>
+    <p class="soft measure sub">{t('These releases have their own short film. Open one to watch it with its music.', 'Bu eserlerin kendi kısa filmi var. Müziğiyle izlemek için birini açın.')}</p>
+    <ul class="grid">{films.map((w, i) => (
+      <li><a href={href(lang, `/works/${w.id}/`)}><Pic src={stillOf(w)} alt="" class="r916" sizes="(max-width: 640px) 45vw, 280px" max={720} first={i < 3} /><span class="name" lang={w.data.titleLang}>{w.data.title}</span></a></li>
+    ))}</ul>
+  </section>
+  <section class="sec full">
+    <Slot label={t('Still from his strongest film', 'En güçlü filminden bir kare')} class="cinema" />
+    <div class="split feature">
+      <div><h2 class="big"><Txt t={t('[FILM TITLE]', '[FİLMİN ADI]')} /></h2><p class="soft measure sub"><Txt t={t('[TWO SENTENCES ON WHAT IT IS AND WHY HE MADE IT]', '[NE OLDUĞU VE NEDEN ÇEKTİĞİ, İKİ CÜMLE]')} /></p></div>
+      <div class="stack"><span class="btn open unready">{t('Play the film', 'Filmi izle')}</span><span class="quiet"><Txt t={t('Directed, filmed and scored by Mete Akasha [TO CONFIRM]', 'Yönetmen, görüntü ve müzik: Mete Akasha [ONAYLANACAK]')} /></span></div>
+    </div>
+  </section>
+  <section class="sec"><ul class="more">{more.map((name) => (
+    <li><Slot label={t('Still image', 'Film karesi')} class="r169" /><div class="split base"><span class="name"><Txt t={name} /></span><span class="quiet"><Txt t={t('[YEAR, LENGTH]', '[YIL, SÜRE]')} /></span></div></li>
+  ))}</ul></section>
+  <section class="sec">
+    <div class="split"><h2 class="h2 ask">{t('Music for other people’s films', 'Başkalarının filmleri için müzik')}</h2><a class="btn open" href={href(lang, '/work-with-me/?about=score#enquiry')}>{t('Talk about a score', 'Film müziği için yazın')}</a></div>
+    <p class="soft measure sub">{t('Mete composed the music for The Choice in 2009, and writes, records and mixes complete scores in his own studio.', 'Mete, 2009’da The Choice filminin müziklerini besteledi. Film müziklerini kendi stüdyosunda baştan sona yazıyor, kaydediyor ve miksliyor.')}</p>
+  </section>
+</Base>
+<style>
+  .sub { margin-top: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 22vw, 280px), 1fr)); gap: clamp(24px, 3vw, 40px) 16px; margin-top: 36px; }
+  .grid a { display: flex; flex-direction: column; gap: 12px; }
+  .grid .name { font-size: clamp(14px, 1.3vw, 17px); }
+  .grid :global(.r916) { aspect-ratio: 9 / 16; }
+  :global(.cinema) { aspect-ratio: 2.39; }
+  .feature { align-items: flex-start; padding: 32px var(--pad) 0; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px 20px; }
+  .more .split { margin-top: 16px; }
+  .more .name { font-size: 20px; }
+  .ask { max-width: 560px; }
+</style>

@@ -1,0 +1,8 @@
+---
+// A picture that is still to come
+import { gapCheck } from '../lib/i18n';
+interface Props { label: string; class?: string }
+const { label, class: c } = Astro.props;
+gapCheck(`[${label}]`);
+---
+<div class:list={['slot', c]}>{label}</div>

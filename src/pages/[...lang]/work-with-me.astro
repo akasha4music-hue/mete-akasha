@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Txt from '../../components/Txt.astro';
+import { site } from '../../site';
+import { gapCheck, href, languages, readLang, translate } from '../../lib/i18n';
+import hero from '../../assets/photos/work-hero.jpg';
+import gear from '../../assets/photos/gear.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+if (!site.formsConnected) gapCheck('[enquiry form not connected]');
+const services = [
+  [t('Concerts and festivals', 'Konserler ve festivaller'), t('For stages, festivals and gallery spaces. [SOLO, DUO OR BAND, AND SET LENGTHS]', 'Sahneler, festivaller ve galeriler için. [SOLO, DUO VEYA GRUP, SÜRELER]'), t('See past concerts', 'Geçmiş konserler'), '/live/'],
+  [t('Film scoring and sound design', 'Film müziği ve ses tasarımı'), t('Original music and sound for film, television, games and advertising, delivered mixed and ready to use.', 'Film, televizyon, oyun ve reklam için özgün müzik ve ses; miksi yapılmış, kullanıma hazır.'), t('Watch my films', 'Filmlerimi izle'), '/film/'],
+  [t('Mixing and mastering', 'Miks ve mastering'), t('For other artists, from acoustic recordings to electronic albums.', 'Diğer sanatçılar için; akustik kayıtlardan elektronik albümlere.'), t('Hear my releases', 'Eserlerimi dinle'), '/works/'],
+  [t('Photography and videography', 'Fotoğraf ve video'), t('In the studio or outdoors. [PORTRAITS, COVERS, LIVE SESSIONS, MUSIC FILMS: KEEP WHAT HE OFFERS]', 'Stüdyoda veya dış mekanda. [PORTRE, KAPAK, CANLI KAYIT, MÜZİK FİLMİ: SUNDUKLARI KALSIN]'), t('See my photographs', 'Fotoğraflarımı gör'), '/photography/'],
+];
+const kinds = [
+  { id: 'concert', label: t('Concert or festival', 'Konser veya festival'), fields: [['event', t('Event or venue', 'Etkinlik veya mekan')], ['city', t('City and country', 'Şehir ve ülke')], ['date', t('Date, if you have one', 'Belliyse tarih')]] },
+  { id: 'score', label: t('Film score or sound design', 'Film müziği veya ses tasarımı'), fields: [['project', t('Film or project', 'Film veya proje')], ['minutes', t('Minutes of music, roughly', 'Yaklaşık müzik süresi, dakika')], ['deadline', t('Deadline', 'Teslim tarihi')]] },
+  { id: 'mix', label: t('Mixing or mastering', 'Miks veya mastering'), fields: [['tracks', t('Number of tracks', 'Parça sayısı')], ['link', t('Link to a rough mix', 'Ön miks bağlantısı')]] },
+  { id: 'shoot', label: t('Photo or film shoot', 'Fotoğraf veya video çekimi'), fields: [['place', t('Studio or location', 'Stüdyo veya mekan')], ['when', t('Date, if you have one', 'Belliyse tarih')]] },
+  { id: 'other', label: t('Something else', 'Başka bir konu'), fields: [] },
+];
+---
+<Base lang={lang} path="/work-with-me/" title={t('Work with me', 'Birlikte çalışalım')} picture={hero} description={t('Book Mete Akasha for a concert, a film score, mixing and mastering, photography or video.', 'Konser, film müziği, miks ve mastering, fotoğraf veya video için Mete Akasha’ya yazın.')}>
+  <section class="sec first">
+    <h1 class="h1 fit">{t('Work with me', 'Birlikte çalışalım')}</h1>
+    <div class="split intro"><p class="lead">{t('I play, compose, record, mix, photograph and film. Tell me what you are planning, and I will tell you how I can help.', 'Çalıyorum, besteliyorum, kaydediyorum, miksliyorum, fotoğraf ve film çekiyorum. Ne planladığınızı yazın, nasıl yardımcı olabileceğimi söyleyeyim.')}</p><a class="btn" href="#enquiry">{t('Send an enquiry', 'Mesaj gönder')}</a></div>
+  </section>
+  <section class="sec near full"><Pic src={hero} first alt={t('Mete on stage behind his santur', 'Mete sahnede, santurunun başında')} class="wide" at="50% 45%" /><p class="caption">{t('Photo', 'Fotoğraf')}: <Txt t={t('[CREDIT]', '[FOTOĞRAFÇI]')} /></p></section>
+  <section class="sec near"><ul class="services">{services.map(([a, b, c, to]) => (
+    <li><h2>{a}</h2><p class="soft"><Txt t={b!} /></p><span><a class="under" href={href(lang, to!)}>{c}</a></span></li>
+  ))}</ul></section>
+  <section class="band" id="enquiry" aria-labelledby="ask">
+    <form class="enquiry" data-form novalidate>
+      <div class="kinds">
+        <h2 class="h2" id="ask">{t('What is it about?', 'Konu nedir?')}</h2>
+        <div role="radiogroup" aria-labelledby="ask">{kinds.map((k, i) => <label class="kind"><input type="radio" name="about" value={k.id} checked={i === 0} /><span>{k.label}</span></label>)}</div>
+      </div>
+      <div class="fields">
+        <div class="line">
+          <div class="fieldbox"><label for="name">{t('Your name', 'Adınız')}</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="120" /></div>
+          <div class="fieldbox"><label for="email">{t('Email', 'E-posta')}</label><input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+        </div>
+        {kinds.map((k, i) => k.fields.length > 0 && (
+          <div class="line" data-kind={k.id} hidden={i > 0}>{k.fields.map(([id, label]) => <div class="fieldbox"><label for={id}>{label}</label><input class="input" id={id} name={id} maxlength="200" /></div>)}</div>
+        ))}
+        <div class="fieldbox"><label for="message">{t('What are you planning?', 'Ne planlıyorsunuz?')}</label><textarea class="input" id="message" name="message" rows="5" required maxlength="4000"></textarea></div>
+        <div class="split send"><button class="btn" type="submit">{t('Send enquiry', 'Mesajı gönder')}</button><p class="small soft">{t('Your details are used only to answer you.', 'Bilgileriniz yalnızca size yanıt vermek için kullanılır.')} <a class="inline" href={href(lang, '/copyright-and-privacy/')}>{t('Privacy notice', 'Gizlilik bildirimi')}</a></p></div>
+        <p class="brass" role="status" data-status data-bad={t('Add your name, a full email address and a short message.', 'Adınızı, eksiksiz bir e-posta adresini ve kısa bir mesajı ekleyin.')} data-off={t('This form is not connected yet, so nothing was sent.', 'Bu form henüz bağlı değil, hiçbir şey gönderilmedi.')}></p>
+      </div>
+    </form>
+  </section>
+  <section class="sec studio">
+    <Pic src={gear} alt={t('Sampler, synthesiser and effects pedals', 'Sampler, synthesizer ve efekt pedalları')} class="r32" sizes="(max-width: 800px) 92vw, 58vw" max={1600} />
+    <div class="stack"><h2 class="h2">{t('The studio', 'Stüdyo')}</h2><p class="soft">{t('I built my own studio for both sound and image, to record, mix and shoot in.', 'Kayıt, miks ve çekim yapmak için hem ses hem görüntüye uygun kendi stüdyomu kurdum.')}</p><p class="soft"><Txt t={t('Ableton Live Suite, Native Instruments, [MAIN PLUGINS], [MICROPHONES], [CAMERAS]', 'Ableton Live Suite, Native Instruments, [BAŞLICA EKLENTİLER], [MİKROFONLAR], [KAMERALAR]')} /></p><a class="under" href={href(lang, '/press-kit/')}>{t('Technical rider and press kit', 'Teknik rider ve basın dosyası')}</a></div>
+  </section>
+</Base>
+<script>
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="about"]');
+  const show = () => {
+    const kind = [...radios].find((r) => r.checked)?.value;
+    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((box) => (box.hidden = box.dataset.kind !== kind));
+  };
+  const asked = new URLSearchParams(location.search).get('about');
+  radios.forEach((radio) => {
+    if (radio.value === asked) radio.checked = true;
+    radio.addEventListener('change', show);
+  });
+  show();
+</script>
+<style>
+  .fit { font-size: clamp(34px, 7.4vw, 104px); }
+  .intro { margin-top: 24px; }
+  .services li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .services h2 { flex: 1.1 1 340px; font: 200 clamp(22px, 2.4vw, 30px) / 1.3 var(--title); letter-spacing: -0.01em; }
+  .services p { flex: 1.2 1 340px; }
+  .services span:last-child { flex: 0 0 190px; }
+  .enquiry { display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 6vw, 88px); }
+  .kinds { flex: 1 1 300px; }
+  .kinds > div { margin-top: 24px; }
+  .kind { position: relative; display: flex; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid #5c6066; font-size: 20px; cursor: pointer; }
+  .kind input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .kind:hover, .kind:has(:checked) { color: var(--brass); }
+  .kind:has(:checked) { border-color: var(--brass); }
+  .kind:has(:focus-visible) { outline: 2px solid var(--brass); outline-offset: 4px; }
+  .fields { flex: 1.7 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .line { display: flex; flex-wrap: wrap; gap: 22px; }
+  .line .fieldbox { flex: 1 1 240px; }
+  .send { justify-content: flex-start; gap: 16px 28px; }
+  .send p { flex: 1 1 260px; }
+  .studio { display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(32px, 5vw, 72px); }
+  .studio > :global(img) { flex: 1.5 1 420px; min-width: 0; }
+  .studio .stack { flex: 1 1 320px; }
+  @media (max-width: 480px) { .fields, .studio > :global(img), .services h2, .services p { flex-basis: 100%; } }
+</style>

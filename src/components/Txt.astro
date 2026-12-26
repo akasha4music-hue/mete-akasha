@@ -1,0 +1,7 @@
+---
+// Prints a text and marks anything in [SQUARE BRACKETS] as a gap
+import { gapCheck } from '../lib/i18n';
+interface Props { t: string }
+const parts = gapCheck(Astro.props.t).split(/(\[[^\]]+\])/).filter(Boolean);
+---
+{parts.map((p) => (p.startsWith('[') ? <span class="gap">{p.slice(1, -1)}</span> : p))}

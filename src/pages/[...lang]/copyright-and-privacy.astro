@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Txt from '../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+---
+<Base lang={lang} path="/copyright-and-privacy/" title={t('Copyright and privacy', 'Telif hakkı ve gizlilik')} description={t('Who owns the work on this site, how to ask for permission, and what the site keeps about you.', 'Bu sitedeki eserlerin sahibi, izin isteme yolu ve sitenin hakkınızda neleri sakladığı.')}>
+  <section class="sec first">
+    <h1 class="h1 long">{t('Copyright and privacy', 'Telif hakkı ve gizlilik')}</h1>
+    <div class="blocks soft">
+      <div><h2>{t('Who owns the work', 'Eserlerin sahibi')}</h2><div>
+        <p>{t('The music, films, photographs and texts on this site belong to Mete Akasha, unless a credit names someone else. Artwork by other artists belongs to them.', 'Bu sitedeki müzik, film, fotoğraf ve metinler, künyede başka bir isim yazmadıkça Mete Akasha’ya aittir. Diğer sanatçıların eserleri kendilerine aittir.')}</p>
+        <p>{t('You may share a link to any page. You may not download, copy, edit, resell or perform the work, or use it to train AI systems, without written permission.', 'Dilediğiniz sayfanın bağlantısını paylaşabilirsiniz. Yazılı izin olmadan eserleri indiremez, kopyalayamaz, değiştiremez, satamaz, icra edemez veya yapay zeka sistemlerini eğitmek için kullanamazsınız.')}</p>
+      </div></div>
+      <div><h2>{t('Asking for permission', 'İzin istemek')}</h2><div>
+        <p>{t('To use a piece of music, a photograph or a film, say which one, where it will appear and for how long.', 'Bir müziği, fotoğrafı veya filmi kullanmak için hangisi olduğunu, nerede ve ne kadar süre kullanılacağını yazın.')} <a class="inline" href={href(lang, '/work-with-me/?about=other#enquiry')}>{t('Send an enquiry', 'Mesaj gönderin')}</a></p>
+        <p>{t('The photographs and texts in the', 'Şuradaki fotoğraf ve metinler, fotoğrafçının adı belirtilmek koşuluyla basın ve etkinlik programlarında ücretsiz kullanılabilir:')} <a class="inline" href={href(lang, '/press-kit/')}>{t('press kit', 'basın dosyası')}</a>{t(' are free for press and event programmes, with the photographer credited.', '')}</p>
+      </div></div>
+      <div><h2>{t('What this site keeps about you', 'Bu sitenin hakkınızda sakladıkları')}</h2><div>
+        <p><Txt t={t('If you send an enquiry, your name, email and message are used only to answer you, and are deleted after [PERIOD].', 'Mesaj gönderirseniz adınız, e-postanız ve mesajınız yalnızca size yanıt vermek için kullanılır ve [SÜRE] sonra silinir.')} /></p>
+        <p>{t('If you join the email list, your address is kept until you unsubscribe. Every email has an unsubscribe link.', 'E-posta listesine katılırsanız adresiniz siz ayrılana kadar saklanır. Her e-postada listeden ayrılma bağlantısı bulunur.')}</p>
+        <p>{t('Visits are counted without cookies and without identifying you.', 'Ziyaretler çerez kullanılmadan ve kimliğiniz belirlenmeden sayılır.')}</p>
+      </div></div>
+      <div><h2>{t('Buying', 'Satın alma')}</h2><div>
+        <p>{t('Orders and payments are handled by Bandcamp, under its own terms and privacy policy. This site never sees your card details.', 'Sipariş ve ödemeler Bandcamp tarafından, kendi koşulları ve gizlilik politikasıyla yürütülür. Bu site kart bilgilerinizi hiçbir zaman görmez.')}</p>
+      </div></div>
+      <div><h2>{t('Your rights', 'Haklarınız')}</h2><div>
+        <p>{t('You can ask to see, correct or delete what is kept about you, under Turkish data protection law (KVKK) and the European GDPR.', 'KVKK ve Avrupa’daki GDPR kapsamında, hakkınızda saklanan bilgileri görmeyi, düzeltmeyi veya sildirmeyi isteyebilirsiniz.')}</p>
+        <p><Txt t={t('[LEGAL NAME, ADDRESS AND EMAIL OF THE PERSON RESPONSIBLE]', '[VERİ SORUMLUSUNUN YASAL ADI, ADRESİ VE E-POSTASI]')} /></p>
+      </div></div>
+    </div>
+    <p class="small quiet last"><Txt t={t('Last updated [DATE]', 'Son güncelleme [TARİH]')} /></p>
+  </section>
+</Base>
+<style>
+  .blocks { margin-top: 56px; }
+  .blocks > div { display: flex; flex-wrap: wrap; gap: 16px clamp(32px, 5vw, 72px); padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { flex: 1 1 280px; color: var(--ivory); font: 200 clamp(21px, 2vw, 26px) / 1.25 var(--title); letter-spacing: -0.02em; text-wrap: balance; }
+  .blocks > div > div { flex: 1.8 1 320px; display: flex; flex-direction: column; gap: 16px; }
+  .blocks p { max-width: 640px; }
+  .inline { color: var(--ivory); }
+  .last { padding-top: 28px; border-top: 1px solid var(--line); }
+</style>

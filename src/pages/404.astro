@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const strings = [30, 62, 126, 158];
+---
+<Base lang="en" path="/" title="Page not found" description="This page does not exist.">
+  <section class="sec first">
+    <h1 class="h1 long">This page does not exist</h1>
+    <svg role="img" aria-label="Five strings, one of them broken" viewBox="0 0 1200 190" fill="none" stroke="#dda24c" stroke-width="1.4">
+      {strings.map((y) => <path d={`M0 ${y} H1200`} />)}
+      <path d="M0 94 H560 C612 94 640 102 652 130 C664 160 640 182 622 170 C606 158 622 138 642 146" />
+      <path d="M1200 94 H760 C728 94 712 84 706 66 C700 46 716 38 726 48" />
+    </svg>
+    <div class="split ways">
+      <div><p class="lead">The link may be old, or the address may have a typing mistake.</p><p class="soft tr" lang="tr">Böyle bir sayfa yok. Bağlantı eski ya da adres yanlış yazılmış olabilir. <a class="inline" href="/tr/">Türkçe ana sayfa</a></p></div>
+      <div class="links"><a class="btn" href="/works/">Go to the works</a><a class="under" href="/">Home</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  svg { width: 100%; height: auto; margin-top: 64px; }
+  .ways { margin-top: 56px; }
+  .tr { margin-top: 16px; }
+</style>

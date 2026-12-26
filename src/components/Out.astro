@@ -1,0 +1,8 @@
+---
+// A link to another site. While its address is unknown it shows as a gap instead of a dead link.
+import { gapCheck } from '../lib/i18n';
+interface Props { to?: string | null; label: string; class?: string }
+const { to, label, class: c } = Astro.props;
+if (!to) gapCheck(`[address for ${label}]`);
+---
+{to ? <a href={to} class={c} rel="noopener">{label}</a> : <span class:list={[c, 'gap', 'unready']} title="Address still to come">{label}</span>}

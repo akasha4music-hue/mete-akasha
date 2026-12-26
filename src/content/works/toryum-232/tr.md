@@ -1,0 +1,1 @@
+“Toryum 232,” 14 milyar yılın gizemiyle titreşen, radyoaktif yankılarla bezenmiş bir müzikal serüven. Mors kodu, Geiger sayaçları ve eski radyo efektleri eşliğinde; santurla harmanlanan elektronik ritimler, post-apokaliptik bir iletişim çabasının büyüleyici izlerini taşıyor.

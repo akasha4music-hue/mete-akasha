@@ -1,0 +1,1 @@
+Zamanın durduğu ama her şeyin titreştiği bir deney. Ceteris Paribus, dünyalar arasında kurulan hassas bir denge. Flooting Grooves ve Mete Akasha, santur ve flütle kadim tınıları ve geleceğin ritimlerini bir elektronik world dokusunda birleştiriyor. Her parça bir geçit, cevapsız bırakılmış bir bilmece. Her şey sabitken, dinlerken içimizde değişen nedir?

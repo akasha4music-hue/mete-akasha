@@ -1,0 +1,18 @@
+title: "İSTANistan"
+titleLang: tr
+order: 23
+kind: single
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+length: "5:08"
+previewStart: "1:43"  # my choice, to confirm
+credits: []
+# Remove this line when the credits are complete
+creditsIncomplete: true

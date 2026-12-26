@@ -1,0 +1,1 @@
+A contemporary jazz composition in D minor, shaped by asymmetric rhythms and polyrhythmic interplay at 182 BPM. Santur carries the melodic narrative, supported by expressive piano voicings, double bass, acoustic drums and layered sound design. Field recordings capture moments shared with a dear friend I recently lost, weaving fragments of memory into the music.

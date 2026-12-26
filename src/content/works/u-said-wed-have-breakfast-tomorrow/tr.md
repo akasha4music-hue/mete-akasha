@@ -1,0 +1,1 @@
+Asimetrik ritimler ve poliritmik etkileşimle şekillenen, 182 BPM’de, Re minör ekseninde bir çağdaş caz kompozisyonu. Melodik anlatıyı taşıyan santura, etkileyici piyano voicing’leri, kontrbas, akustik davullar ve katmanlı ses tasarımı eşlik ediyor. Yakın zamanda kaybettiğim sevgili bir dostumla paylaştığımız anların ses kayıtları, hafıza parçalarını müziğe işliyor.

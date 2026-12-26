@@ -1,0 +1,1 @@
+Palimpsest Aevum, santur, tabla, cello ve viola için tek seferde stüdyoda icra edilmiş beş akustik kaydı bir araya getirir. Elektronik enstrüman ve editoryal yeniden kurgu yoktur. Tekrar, varyasyon ve oda müziği benzeri dinleme üzerine kurulan albüm; kimlik, hafıza, mekân ve zamanı katmanlı bir ses yüzeyi olarak ele alır.

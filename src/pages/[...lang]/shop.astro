@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import MailForm from '../../components/MailForm.astro';
+import Out from '../../components/Out.astro';
+import Pic from '../../components/Pic.astro';
+import Txt from '../../components/Txt.astro';
+import { site } from '../../site';
+import { languages, readLang, translate } from '../../lib/i18n';
+import { getWorks } from '../../lib/works';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const works = await getWorks();
+const prints = works.filter((w) => w.data.print);
+const albums = works.filter((w) => w.data.kind !== 'single' && w.data.tracks!.length > 2);
+---
+<Base lang={lang} path="/shop/" title={t('Shop', 'Mağaza')} picture={prints[0]!.data.cover} description={t('Signed and numbered cover prints and digital albums by Mete Akasha.', 'Mete Akasha’dan imzalı ve numaralı kapak baskıları ile dijital albümler.')}>
+  <section class="sec first">
+    <h1 class="h1">{t('Shop', 'Mağaza')}</h1>
+    <p class="lead intro"><Txt t={t('Album covers as prints, on archival paper. Each one is numbered, and the first [NUMBER] are signed.', 'Arşiv kalitesinde kağıda basılmış kapaklar. Her biri numaralı, ilk [ADET] baskı imzalı.')} /></p>
+  </section>
+  <section class="sec near"><ul class="prints">{prints.map((w) => (
+    <li><div class="paper"><Pic src={w.data.cover} alt={t(`Cover of ${w.data.title}`, `${w.data.title} kapağı`)} class="square" sizes="(max-width: 700px) 78vw, 26vw" max={1080} /></div><h2 class="name">{w.data.title}</h2><p class="soft"><Txt t={t('[PRICE], edition of [NUMBER]', '[FİYAT], [ADET] adet')} /></p></li>
+  ))}</ul></section>
+  <section class="sec">
+    <div class="split base"><h2 class="h2">{t('Music', 'Müzik')}</h2><Out class="under" to={site.links.bandcamp} label={t('All releases on Bandcamp', 'Bandcamp’teki tüm eserler')} /></div>
+    <ul class="rows music">{albums.map((w) => (
+      <li><span class="thumb"><Pic src={w.data.cover} alt="" class="square" sizes="96px" max={320} /></span><span class="name">{w.data.title}</span><span class="soft"><Txt t={t('Digital album, [PRICE]', 'Dijital albüm, [FİYAT]')} /></span><Out class="under" to={w.data.links.bandcamp} label={t('Buy on Bandcamp', 'Bandcamp’te satın al')} /></li>
+    ))}</ul>
+  </section>
+  <section class="band split">
+    <div class="vinyl"><h2 class="h2">{t('Would you buy it on vinyl?', 'Plak olsa alır mıydınız?')}</h2><p class="soft">{t('A pressing needs 250 orders. Leave your email and you will hear first if it goes ahead.', 'Plak basımı için 250 sipariş gerekiyor. E-postanızı bırakın, basılırsa ilk siz haber alın.')}</p></div>
+    <MailForm lang={lang} id="vinyl" solid label={t('Email', 'E-posta')} button={t('Count me in', 'Ben varım')} />
+  </section>
+  <section class="sec near terms soft">
+    <p>{t('Payment and orders are handled by Bandcamp. You leave this site when you buy.', 'Ödeme ve siparişler Bandcamp üzerinden yapılır. Satın alırken bu siteden ayrılırsınız.')}</p>
+    <p><Txt t={t('Prints are sent from Türkiye. Delivery takes [TIME] and costs [PRICE].', 'Baskılar Türkiye’den gönderilir. Teslimat süresi [SÜRE], ücreti [FİYAT].')} /></p>
+    <p><Txt t={t('If a print arrives damaged, [REPLACEMENT OR REFUND TERMS].', 'Baskı hasarlı ulaşırsa [DEĞİŞİM VEYA İADE KOŞULLARI].')} /></p>
+  </section>
+</Base>
+<style>
+  .intro { margin-top: 20px; }
+  .prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 56px 28px; }
+  .paper { padding: 9%; margin-bottom: 20px; background: var(--ivory); }
+  .prints .name { font-size: 20px; }
+  .music li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 16px 0; }
+  .thumb { flex: 0 0 96px; }
+  .music .name { flex: 1 1 260px; font-size: 22px; line-height: 1.3; }
+  .vinyl { flex: 1 1 420px; max-width: 620px; }
+  .vinyl p { margin-top: 16px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+  .terms p { flex: 1 1 280px; }
+  @media (max-width: 480px) { .vinyl { flex-basis: 100%; } }
+</style>

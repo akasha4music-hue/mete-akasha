@@ -1,0 +1,1 @@
+“Toryum 232” resonates with the mystery of 14 billion years, woven with radioactive echoes. Through Morse code, Geiger counters, and old radio effects, electronic rhythms blend with the santur, capturing the haunting trace of a post-apocalyptic communication attempt.

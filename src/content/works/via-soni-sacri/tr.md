@@ -1,0 +1,1 @@
+“Via Soni Sacri”, Mete Akasha ve Libero Reina’nin ses aracılığıyla kurduğu eşsiz bir bağın ürünü. Latince sözler, frekansların içinde görünmeyen izler bırakıyor; farklı kültürlerin, duyuların ve müzik teorilerinin katmanları birbirine dokunuyor. Coğrafyaları aşan bu müzik, ruhu sese dönüştüren, dinleyeni içine çeken çok boyutlu bir yolculuk sunuyor.

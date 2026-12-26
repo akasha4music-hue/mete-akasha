@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Txt from '../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+import hero from '../../assets/photos/live-hero.jpg';
+import blur from '../../assets/photos/live-blur.jpg';
+import red from '../../assets/photos/live-red.jpg';
+import stage from '../../assets/photos/stage-landscape.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const venue = t('[FESTIVAL OR VENUE]', '[FESTİVAL VEYA MEKAN]');
+const city = t('[CITY, COUNTRY]', '[ŞEHİR, ÜLKE]');
+const year = t('[YEAR]', '[YIL]');
+const coming = [[t('[DATE]', '[TARİH]'), venue, city]];
+const past = [
+  [year, 'Sofar Sounds', t('İzmir, Türkiye', 'İzmir')],
+  [year, 'Ferrara Buskers Festival', t('Ferrara, Italy', 'Ferrara, İtalya')],
+  [year, 'The Danish Busking Project', t('[CITY], Türkiye', '[ŞEHİR]')],
+  [year, venue, city],
+];
+const photo = t('Photo', 'Fotoğraf');
+---
+<Base lang={lang} path="/live/" title={t('Live', 'Konserler')} picture={hero} description={t('Concerts by santur player Mete Akasha: dates, past stages and booking.', 'Santur icracısı Mete Akasha’nın konserleri: tarihler, geçmiş sahneler ve iletişim.')}>
+  <section class="sec first"><h1 class="h1">{t('Live', 'Konserler')}</h1></section>
+  <section class="sec near full"><Pic src={hero} first alt={t('Mete playing the santur on stage in red and yellow light', 'Mete sahnede kırmızı ve sarı ışıkta santur çalarken')} class="wide" at="50% 45%" /><p class="caption">{photo}: Tero Niskanen</p></section>
+  <section class="sec film"><span class="btn open unready">{t('Watch him play live', 'Canlı performansı izle')}</span><span class="soft"><Txt t={t('[VIDEO LINK, VENUE, CITY, YEAR]', '[VİDEO BAĞLANTISI, MEKAN, ŞEHİR, YIL]')} /></span></section>
+  <section class="sec"><h2 class="h2">{t('Coming up', 'Yaklaşan konserler')}</h2><ul class="rows dates">{coming.map(([a, b, c]) => <li><span class="quiet"><Txt t={a!} /></span><span class="name"><Txt t={b!} /></span><span class="soft"><Txt t={c!} /></span></li>)}</ul></section>
+  <section class="sec"><h2 class="h2">{t('Where he has played', 'Çaldığı yerler')}</h2><ul class="rows dates">{past.map(([a, b, c]) => <li><span class="quiet"><Txt t={a!} /></span><span class="name"><Txt t={b!} /></span><span class="soft"><Txt t={c!} /></span></li>)}</ul></section>
+  <section class="sec trio">
+    <figure><Pic src={blur} alt={t('Mete playing, blurred by movement', 'Mete çalarken, hareketten bulanık')} class="tall" sizes="(max-width: 700px) 92vw, 25vw" max={1080} /><figcaption class="caption">{photo}: Tero Niskanen</figcaption></figure>
+    <figure class="broad"><Pic src={stage} alt={t('Mete on stage with his santur and percussion', 'Mete sahnede santuru ve vurmalılarıyla')} class="tall" sizes="(max-width: 700px) 92vw, 48vw" max={1600} /><figcaption class="caption">{photo}: Kaisa Keizars-Aron</figcaption></figure>
+    <figure><Pic src={red} alt={t('Mete at the santur under red lights', 'Mete kırmızı ışıklar altında santur başında')} class="tall" sizes="(max-width: 700px) 92vw, 25vw" max={1080} /><figcaption class="caption">{photo}: <Txt t={t('[CREDIT]', '[FOTOĞRAFÇI]')} /></figcaption></figure>
+  </section>
+  <section class="band split"><h2 class="big">{t('Bring him to your stage', 'Onu sahnenize davet edin')}</h2><div class="links"><a class="btn" href={href(lang, '/work-with-me/?about=concert#enquiry')}>{t('Book a concert', 'Konser için yazın')}</a><a class="btn open" href={href(lang, '/press-kit/')}>{t('Technical rider', 'Teknik rider')}</a></div></section>
+</Base>
+<style>
+  .film { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+  .dates li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 24px 0; }
+  .dates .quiet { flex: 0 0 170px; }
+  .dates .name { flex: 1.4 1 300px; font-size: 22px; line-height: 1.35; }
+  .dates .soft { flex: 1 1 200px; }
+  .trio { display: flex; flex-wrap: wrap; gap: 24px 12px; }
+  .trio figure { flex: 1 1 200px; min-width: 0; }
+  .trio .broad { flex: 1.9 1 320px; }
+  .trio :global(.tall) { height: clamp(260px, 42vw, 560px); }
+  .links { gap: 16px 24px; }
+  @media (max-width: 480px) { .dates .name { flex-basis: 100%; } .trio .broad { flex-basis: 100%; } }
+</style>

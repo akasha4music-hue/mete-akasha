@@ -1,0 +1,19 @@
+title: "Hikmet-i Ceviz"
+titleLang: tr
+order: 13
+kind: single
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+length: "3:33"
+previewStart: "1:11"
+credits: []
+# Remove this line when the credits are complete
+creditsIncomplete: true

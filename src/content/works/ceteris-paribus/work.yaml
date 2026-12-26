@@ -1,0 +1,40 @@
+title: "Ceteris Paribus"
+order: 14
+kind: album
+with: "Flooting Grooves"
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+tracks:
+  - title: "They’re Coming"
+    length: "6:43"
+    previewStart: "2:14"  # my choice, to confirm
+    text:
+      en: "A whisper from the unknown, an echo from the unseen. “They’re Coming” is an awakening. Created a decade ago in Istanbul by Flooting Grooves and Mete Akasha, this piece is a portal between realms. The breath of the flute and the celestial tremor of the santur guide us through voices questioning existence, woven into reversed noises, sacred chants, and distant city echoes. The journey ends with a robotic prophecy: “They’re coming.” But who are they?"
+      tr: "Bilinmeyenden bir fısıltı, görünmeyenden bir yankı. “They’re Coming”, bir uyanış çağrısı. Flooting Grooves ve Mete Akasha tarafından 10 yıl önce İstanbul’da yaratılan bu parça, âlemler arasında bir geçit. Flütün nefesi ve santurun göksel titreşimi, varoluşu sorgulayan sesleri sürüklerken; tersine çevrilmiş uğultular, kutsal ilahiler ve uzak şehir yankıları iç içe geçiyor. Yolculuk, robotik bir kehanetle son buluyor: “They’re coming.” Peki, kim geliyor?"
+  - title: "Manzaara"
+    length: "5:22"
+    previewStart: "1:47"  # my choice, to confirm
+    text:
+      en: "A composition born from a visual landscape, Manzaara transforms sight into sound. Flooting Grooves and Mete Akasha craft a sonic painting where the santur and flute drift through shifting electronic rhythms, textured glitches, and organic world instruments. The piece ebbs and flows between stillness and motion, like light shifting over a horizon. A meditation on perception, Manzaara asks: do we hear what we see, or do we see what we hear?"
+      tr: "Bir manzaranın sese dönüşmesi… Manzaara, görsel bir tasarımdan doğan bir kompozisyon. Flooting Grooves ve Mete Akasha, santur ve flütün rehberliğinde, aksak elektronik ritimlerin, glitch dokuların ve organik dünya enstrümanlarının iç içe geçtiği işitsel bir tablo yaratıyor. Dinginlik ve hareket arasında salınan bu eser, ufka düşen ışık gibi değişken. Manzaara şu soruyu soruyor: Gördüğümüzü mü duyarız, yoksa duyduğumuzu mu görürüz?"
+  - title: "Ceteris Paribus"
+    length: "5:58"
+    previewStart: "1:59"  # my choice, to confirm
+    text:
+      en: "A moment where all else stands still. Ceteris Paribus is an immersion into equilibrium. The santur’s opening improvisation meets the breath of the flute, drifting like waves against the shore. Birds call, the sea whispers, then gravity dissolves. We descend into the deep, where whale songs resonate in liquid stillness. Fluid melodies rise and fall, mirroring the rhythm of the ocean, questioning: when all else is constant, what truly moves?"
+      tr: "Her şey sabitken, geriye ne kalır? Ceteris Paribus, dengenin içinde bir yolculuk. Santurun özgür doğaçlaması, flütün nefesiyle buluşuyor; kıyıya vuran dalgalar gibi. Kuşlar ötüyor, deniz fısıldıyor ve sonra… Dünya ağırlaşıyor. Balinaların çağrısı yankılanırken suyun derinliklerine çekiliyoruz. Akışkan melodiler dalgalanıyor, yüzeye çıkıyor, tekrar kayboluyor. Peki, her şey durağanken, bizi asıl hareket ettiren ne?"
+credits:
+  - role: music
+    name: "Flooting Grooves, Mete Akasha"
+  - role: instruments
+    name: { en: "Santur, flute, electronics", tr: "Santur, flüt, elektronik" }
+# Remove this line when the credits are complete
+creditsIncomplete: true

@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Slot from '../../components/Slot.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+import { instruments } from '../../lib/instruments';
+import { getWorks } from '../../lib/works';
+import hero from '../../assets/photos/home-santur.jpg';
+import stage from '../../assets/photos/stage-landscape.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const works = await getWorks();
+---
+<Base lang={lang} path="/" home title="Mete Akasha" description={t('Mete Akasha is a composer, producer, multi-instrumentalist and santur player. Listen to his releases, see his films and photographs, or book a concert.', 'Mete Akasha besteci, prodüktör, multi-enstrümantalist ve santur icracısıdır. Eserlerini dinleyin, filmlerini ve fotoğraflarını görün, konser için yazın.')}>
+  <section class="hero">
+    <h1>Mete Akasha</h1>
+    <div class="photo">
+      <Pic src={hero} alt={t('His santur from above in dark red light, with two mezrab resting on the strings', 'Santuru koyu kırmızı ışıkta, yukarıdan; tellerin üzerinde iki mızrap duruyor')} first />
+      <svg aria-hidden="true" viewBox="0 0 1500 1000">
+        <g stroke="#dda24c" stroke-width="1.6" fill="none"><path d="M884 852V922" /><path d="M690 604V940" /><path d="M272 632L200 720" /><path d="M1180 640L1330 700" /></g>
+        <g class="labels">
+          <text x="884" y="948" text-anchor="middle">{t('Bridges', 'Eşikler')}</text>
+          <text x="690" y="966" text-anchor="middle">{t('Mezrab', 'Mızrap')}</text>
+          <text x="192" y="746" text-anchor="middle">{t('Tuning pins', 'Burgular')}</text>
+          <text x="1340" y="708" text-anchor="start">{t('Strings', 'Teller')}</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">{t('Photo', 'Fotoğraf')}: Tero Niskanen</p>
+  </section>
+
+  <section class="sec split end intro">
+    <h2 class="big">{t('A santur reworked around the way he plays', 'Kendi çalışına göre yeniden biçimlendirdiği bir santur')}</h2>
+    <div class="stack">
+      <p class="soft">{t('By refining the santur’s construction, tuning and playing technique, he has developed a distinctive sound while preserving the instrument’s traditional character.', 'Santurun geleneksel karakterini koruyarak yapısını, akort sistemini ve çalım tekniğini geliştirmiş, kendine özgü bir tını elde etmiştir.')}</p>
+      <a class="btn" href={href(lang, '/instruments/')}>{t('See the instrument', 'Enstrümanı gör')}</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="split base">
+      <h2 class="h2">{t('Latest works', 'Son eserler')}</h2>
+      <a class="under" href={href(lang, '/works/')}>{t(`All ${works.length} releases`, `${works.length} eserin tümü`)}</a>
+    </div>
+    <ul class="latest">
+      {works.slice(0, 4).map((w) => (
+        <li><a href={href(lang, `/works/${w.id}/`)}><Pic src={w.data.cover} alt="" class="square" sizes="(max-width: 700px) 45vw, 23vw" max={1080} /><span class="name" lang={w.data.titleLang}>{w.data.title}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" aria-label={t('Other instruments', 'Diğer enstrümanlar')}>
+    <ul class="others">
+      {instruments.map((x) => (
+        <li><a href={href(lang, '/instruments/')}>
+          {x.photo ? <Pic src={x.photo} alt="" at={x.at} class="r32" sizes="(max-width: 700px) 45vw, 31vw" max={1080} /> : <Slot class="r32" label={t(`${x.en}, photo to come`, `${x.tr}, fotoğraf eklenecek`)} />}
+          <span>{x[lang]}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p class="soft measure after">{t('He builds the rest of the sound world in Ableton Live, then mixes and masters it in his own studio.', 'Ses dünyasının geri kalanını Ableton Live’da kuruyor, miks ve mastering’i kendi stüdyosunda yapıyor.')}</p>
+  </section>
+
+  <section class="sec full">
+    <Pic src={stage} alt={t('Mete on stage with his santur', 'Mete sahnede, santurunun başında')} class="wide" at="50% 40%" />
+    <p class="caption">{t('Photo', 'Fotoğraf')}: Kaisa Keizars-Aron</p>
+  </section>
+
+  <section class="sec near split end">
+    <h2 class="big">{t('Book a concert, score a film, or have your music mixed', 'Konser, film müziği ya da miks için')}</h2>
+    <a class="btn" href={href(lang, '/work-with-me/')}>{t('Send an enquiry', 'Mesaj gönder')}</a>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; }
+  h1 { padding: 0 var(--pad); margin-bottom: 20px; font: 200 clamp(38px, 11.6vw, 190px) / 1.05 var(--title); letter-spacing: -0.02em; }
+  .photo { position: relative; }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .labels { fill: var(--ivory); font: 21px var(--text); }
+  .caption { padding: 0 var(--pad); }
+  .big { max-width: 760px; }
+  .intro .stack { flex: 0 1 360px; }
+  .latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 220px), 1fr)); gap: 28px 20px; margin-top: 32px; }
+  .latest a, .others a { display: flex; flex-direction: column; gap: 12px; }
+  .latest .name { font-size: clamp(14px, 1.35vw, 17px); }
+  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 29vw, 420px)), 1fr)); gap: 32px 20px; }
+  .after { margin-top: 36px; }
+  @media (min-width: 901px) { h1 { position: absolute; top: min(6vw, 116px); left: 0; z-index: 1; margin: 0; } }
+  @media (max-width: 600px) { .labels { font-size: 46px; } }
+</style>

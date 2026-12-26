@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Pic from '../../../components/Pic.astro';
+import Slot from '../../../components/Slot.astro';
+import Txt from '../../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../../lib/i18n';
+import opening from '../../../assets/santur-series/strings-1433.jpg';
+import a from '../../../assets/santur-series/strings-1435.jpg';
+import b from '../../../assets/santur-series/strings-1438.jpg';
+import c from '../../../assets/santur-series/strings-1448.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const place = t('[PLACE, YEAR]', '[YER, YIL]');
+const portrait = t('Portrait', 'Dikey fotoğraf');
+const landscape = t('Landscape', 'Yatay fotoğraf');
+const square = t('Square', 'Kare fotoğraf');
+const waiting = [
+  { n: t('TWO', 'İKİ'), row: [[portrait, 'one'], [landscape, 'two'], [landscape, 'mid']] },
+  { n: t('THREE', 'ÜÇ'), row: [[square, 'mid'], [square, 'mid'], [landscape, 'two']] },
+];
+---
+<Base lang={lang} path="/photography/" title={t('Photography', 'Fotoğraf')} picture={opening} description={t('Photographs by Mete Akasha, in series, and commissions in his studio or outdoors.', 'Mete Akasha’nın fotoğraf serileri; stüdyosunda veya dış mekanda çekimler.')}>
+  <section class="sec first"><h1 class="h1">{t('Photography', 'Fotoğraf')}</h1></section>
+  <section class="sec near full"><Pic src={opening} first alt={t('Close view of the santur strings running over the bridges', 'Eşiklerin üzerinden geçen santur telleri, yakından')} class="r169" /></section>
+  <section class="sec">
+    <div class="row">
+      <div class="two"><Pic src={a} alt={t('Santur strings and bridges, low light', 'Loş ışıkta santur telleri ve eşikleri')} class="tall" sizes="(max-width: 700px) 92vw, 50vw" max={1600} /></div>
+      <div class="one"><Pic src={b} alt={t('Santur bridges from above', 'Santur eşikleri, yukarıdan')} class="tall" sizes="(max-width: 700px) 45vw, 24vw" max={1080} /></div>
+      <div class="one"><Pic src={c} alt={t('Santur strings in amber light', 'Kehribar ışıkta santur telleri')} class="tall" sizes="(max-width: 700px) 45vw, 24vw" max={1080} /></div>
+    </div>
+    <a class="split base title" href={href(lang, '/photography/santur/')}><span class="h2">Santur</span><span class="soft"><Txt t={place} /></span></a>
+  </section>
+  {waiting.map((s) => (
+    <section class="sec">
+      <div class="row">{s.row.map(([label, size]) => <div class={size}><Slot label={label!} class="tall" /></div>)}</div>
+      <div class="split base title"><span class="h2"><Txt t={t(`[SERIES TITLE ${s.n}]`, `[${s.n}. SERİNİN ADI]`)} /></span><span class="soft"><Txt t={t('[PLACE, YEAR, NUMBER OF PHOTOGRAPHS]', '[YER, YIL, FOTOĞRAF SAYISI]')} /></span></div>
+    </section>
+  ))}
+  <section class="sec split"><h2 class="h2 ask">{t('Photographs on commission, in his studio or outdoors', 'Stüdyosunda veya dış mekanda sipariş üzerine çekim')}</h2><a class="btn open" href={href(lang, '/work-with-me/?about=shoot#enquiry')}>{t('Commission a shoot', 'Çekim için yazın')}</a></section>
+</Base>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .row > * { min-width: 0; }
+  .one { flex: 1 1 150px; }
+  .mid { flex: 1.5 1 220px; }
+  .two { flex: 2.1 1 300px; }
+  .row :global(.tall) { height: clamp(220px, 34vw, 440px); }
+  .title { margin-top: 22px; gap: 6px 40px; }
+  .ask { max-width: 640px; }
+</style>

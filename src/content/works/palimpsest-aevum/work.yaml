@@ -1,0 +1,38 @@
+title: "Palimpsest Aevum"
+order: 5
+kind: album
+with: "Gürkan Özkan"
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 5
+note:
+  en: "A palimpsest is a surface that has been written on more than once, where earlier traces remain beneath what came later. This idea runs through the album. Melodies return in altered forms, gestures reappear in different contexts, and memory is carried forward rather than preserved unchanged. Recorded in a single session, these pieces reflect how identity endures through time: not as something fixed, but as a continuity shaped by layers, revision and recall."
+  tr: "Palimpsest, üzerine birden fazla kez yazılmış ve önceki izleri sonraki katmanların altında yaşamaya devam eden bir yüzeyi ifade eder. Albümün çıkış noktası da bu fikirdir. Melodiler değişmiş biçimleriyle geri döner, müzikal jestler farklı bağlamlarda yeniden ortaya çıkar ve hafıza korunmuş bir nesne gibi değil, taşınan bir süreç gibi varlığını sürdürür. Tek bir oturumda kaydedilen bu eserler, kimliğin zaman içinde nasıl devam ettiğini araştırır: sabit bir yapı olarak değil, katmanlar, yeniden yazımlar ve hatırlamalarla şekillenen bir süreklilik olarak."
+tracks:
+  - title: "Haecceitas Ipseitas"
+    length: "3:00"
+    previewStart: "0:26"
+  - title: "Palimpsest Mnemosyne"
+    length: "15:10"
+    previewStart: "5:05"
+  - title: "Palimpsest Aevum"
+    length: "10:54"
+    previewStart: "2:36"
+  - title: "Palimpsest Locus"
+    length: "2:01"
+    previewStart: "0:29"
+  - title: "Aletheia Haecceitas"
+    length: "3:59"
+    previewStart: "2:14"
+credits:
+  - role: instruments
+    name: { en: "Santur, tabla, cello, viola", tr: "Santur, tabla, çello, viyola" }
+# Remove this line when the credits are complete
+creditsIncomplete: true

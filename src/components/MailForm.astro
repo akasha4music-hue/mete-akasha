@@ -1,0 +1,28 @@
+---
+// Email list and vinyl list. Honest until it is connected: nothing is sent and the visitor is told so.
+import { site } from '../site';
+import { translate, gapCheck, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; label: string; button: string; solid?: boolean }
+const { lang, id, label, button, solid } = Astro.props;
+const t = translate(lang);
+if (!site.formsConnected) gapCheck(`[email list not connected: ${id}]`);
+---
+<form class="mail" data-form novalidate>
+  <label for={id}>{label}</label>
+  <div class="line">
+    <input class="input" id={id} name="email" type="email" autocomplete="email" required placeholder={t('you@example.com', 'siz@ornek.com')} />
+    <button type="submit" class:list={['btn', !solid && 'pale']}>{button}</button>
+  </div>
+  <p class="small quiet" role="status" data-status
+    data-bad={t('Write your email address in full, for example you@example.com.', 'E-posta adresinizi eksiksiz yazın, örneğin siz@ornek.com.')}
+    data-off={t('This form is not connected yet, so nothing was sent.', 'Bu form henüz bağlı değil, hiçbir şey gönderilmedi.')}></p>
+</form>
+<style>
+  .mail { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+  .line { display: flex; gap: 8px; }
+  .input { flex: 1; min-width: 0; }
+  .btn { padding-inline: 22px; }
+  .pale { background: var(--ivory); border-color: var(--ivory); }
+  .pale:hover { background: var(--brass); border-color: var(--brass); }
+  p:empty { display: none; }
+</style>

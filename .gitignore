@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.DS_Store
+
+# Masters and full songs never go into this repository
+*.wav
+*.WAV
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.mov
+*.MOV
+*.als

@@ -1,0 +1,1 @@
+Anchored by a sharp gayageum melody and Mete Akasha’s distinct santur, this 120 BPM track blends half-tempo trap beats with ancient textures. Medieval pipes, hurdy-gurdy, nyckelharpa drones, deep horns, and a final tiger roar craft a ritualistic soundscape. Inspired by Korean mountain-spirit mythology, it conjures an ancient guide crossing timelines.

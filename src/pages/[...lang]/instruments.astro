@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Slot from '../../components/Slot.astro';
+import Txt from '../../components/Txt.astro';
+import { href, languages, readLang, translate } from '../../lib/i18n';
+import { instruments } from '../../lib/instruments';
+import above from '../../assets/photos/santur-above.jpg';
+import hands from '../../assets/photos/hands.jpg';
+export const getStaticPaths = () => languages;
+const lang = readLang(Astro.params.lang);
+const t = translate(lang);
+const facts = [
+  [t('The build', 'Yapımı'), t('[WHO BUILT IT, WHEN, AND FROM WHICH WOODS]', '[KİM, NE ZAMAN, HANGİ AĞAÇLARDAN YAPTI]')],
+  [t('The changes', 'Değişiklikler'), t('He refined its construction, tuning and playing technique, and kept its traditional character. [WHICH PARTS HE CHANGED]', 'Geleneksel karakterini koruyarak yapısını, akort sistemini ve çalım tekniğini geliştirdi. [HANGİ BÖLÜMLERİ DEĞİŞTİRDİ]')],
+  [t('The recording', 'Kaydı'), t('[HOW HE RECORDS IT, AND WHAT HE ADDS IN ABLETON LIVE]', '[NASIL KAYDEDİYOR, ABLETON LIVE’DA NE EKLİYOR]')],
+];
+---
+<Base lang={lang} path="/instruments/" title={t('Instruments', 'Enstrümanlar')} picture={above} description={t('The santur Mete Akasha reworked around his own playing, and the other instruments heard on his releases.', 'Mete Akasha’nın kendi çalışına göre geliştirdiği santur ve eserlerinde duyulan diğer enstrümanlar.')}>
+  <section class="sec first">
+    <h1 class="h1">Santur</h1>
+    <p class="lead intro">{t('A hammered string instrument, played with two light sticks called mezrab. Mete changed his to suit the way he plays.', 'Mızrap adı verilen iki ince çubukla çalınan telli bir enstrüman. Mete kendi santurunu çalışına uyacak şekilde değiştirdi.')}</p>
+  </section>
+  <section class="sec near full"><Pic src={above} first alt={t('The whole santur from above, with its strings, bridges, rosettes and tuning pins', 'Santurun tamamı yukarıdan; telleri, eşikleri, gül oymaları ve burgularıyla')} /></section>
+  <section class="sec near">
+    <div class="facts">{facts.map(([a, b]) => <div><h2 class="name">{a}</h2><p class="soft"><Txt t={b!} /></p></div>)}</div>
+    <div class="links heard">
+      <span class="soft">{t('Hear it on', 'Dinlemek için')}</span>
+      <a class="under" href={href(lang, '/works/elsewhen/')}>Elsewhen</a>
+      <a class="under" href={href(lang, '/works/palimpsest-aevum/')}>Palimpsest Aevum</a>
+      <a class="under" href={href(lang, '/works/bent-times/')}>Bent Times</a>
+    </div>
+  </section>
+  <section class="sec full">
+    <Pic src={hands} alt={t('Mete’s hands holding the mezrab above the strings', 'Mete’nin elleri, tellerin üzerinde mızrapları tutarken')} class="wide" at="50% 60%" />
+    <p class="caption">{t('Photo', 'Fotoğraf')}: <Txt t={t('[CREDIT]', '[FOTOĞRAFÇI]')} /></p>
+  </section>
+  <section class="sec">
+    <h2 class="h2">{t('Everything else he plays', 'Çaldığı diğer enstrümanlar')}</h2>
+    <div class="picker">
+      <div class="list" role="group" aria-label={t('Choose an instrument', 'Enstrüman seçin')}>
+        {instruments.map((x, i) => <button type="button" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x[lang]}</button>)}
+      </div>
+      <div class="show" aria-live="polite">
+        {instruments.map((x, i) => (
+          <figure data-item={i} hidden={i > 0}>
+            {x.photo ? <Pic src={x.photo} alt={x[lang]} at={x.at} class="r32" sizes="(max-width: 800px) 92vw, 58vw" max={1600} /> : <Slot class="r32" label={t(`${x.en}, photo to come`, `${x.tr}, fotoğraf eklenecek`)} />}
+            <figcaption class="soft">{t('Heard on', 'Duyulduğu eserler:')} <Txt t={x.heardOn.replace('[SONG TITLES]', t('[SONG TITLES]', '[ESER ADLARI]'))} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <p class="soft measure after">{t('He builds the rest of the sound world in Ableton Live, then mixes and masters it in his own studio.', 'Ses dünyasının geri kalanını Ableton Live’da kuruyor, miks ve mastering’i kendi stüdyosunda yapıyor.')}</p>
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll<HTMLElement>('[data-item]').forEach((item) => (item.hidden = item.dataset.item !== button.dataset.pick));
+    }),
+  );
+</script>
+<style>
+  .intro { margin-top: 20px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 40px 56px; }
+  .facts > div { flex: 1 1 280px; }
+  .facts h2 { font-size: 19px; margin-bottom: 10px; }
+  .heard { margin-top: 40px; gap: 8px 28px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 32px clamp(32px, 5vw, 72px); margin-top: 36px; }
+  .list { flex: 1 1 320px; display: flex; flex-direction: column; }
+  .list button { min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: 200 clamp(19px, 2vw, 25px) / 1.3 var(--title); }
+  .list button:hover, .list [aria-pressed='true'] { color: var(--brass); }
+  .show { flex: 1.7 1 380px; min-width: 0; }
+  figcaption { margin-top: 18px; }
+  .after { margin-top: 40px; }
+</style>

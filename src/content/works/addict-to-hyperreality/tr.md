@@ -1,0 +1,1 @@
+Gerçekliğin simülasyonuna entegre bir yankı. Algının sınırlarını zorlayan, kendi yarattığın gerçekliğe olan bağımlılığı yüzeye çıkaran bir ses yapısıdır. Bu yapı, gerçek ile kurgu arasındaki çizgiyi siler; deneyimlediğin her şey, inşa ettiğin illüzyonun bir yansımasıdır. Kod aktif. Fark ettikçe katılırsın.

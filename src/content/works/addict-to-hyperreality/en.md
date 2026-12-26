@@ -1,0 +1,1 @@
+An echo integrated into the simulation of reality. A sound structure that pushes the limits of perception and reveals your addiction to the reality you’ve created. This structure erases the line between reality and fiction; everything you experience is a reflection of the illusion you’ve built. Code is active. The more you notice, the deeper you’re in.

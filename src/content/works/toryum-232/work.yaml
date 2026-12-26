@@ -1,0 +1,19 @@
+title: "Toryum 232"
+titleLang: tr
+order: 20
+kind: single
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+length: "4:00"
+previewStart: "1:20"  # my choice, to confirm
+credits: []
+# Remove this line when the credits are complete
+creditsIncomplete: true

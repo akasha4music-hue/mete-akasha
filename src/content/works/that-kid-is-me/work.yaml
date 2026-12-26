@@ -1,0 +1,29 @@
+title: "That kid is me"
+order: 12
+kind: ep
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+tracks:
+  - title: "Don’t Look Back"
+    length: "1:32"
+    previewStart: "0:31"  # my choice, to confirm
+    text:
+      en: "Built around body percussion and collective rhythm, Don’t Look Back blends mandolin, banjo, guitar, hammered dulcimer and upright bass. Warm and cinematic, it carries a sense of hope, freedom and shared forward motion."
+      tr: "Don’t Look Back, beden ritimleri ve kolektif bir akış üzerine kurulu; mandolin, banjo, gitar, hammer dulcimer ve kontrbasla ilerleyen sıcak ve sinematik bir parça. Umut, özgürlük ve birlikte ileri yürüme hissi taşır."
+  - title: "Brain is not braining"
+    length: "1:41"
+    previewStart: "0:34"  # my choice, to confirm
+  - title: "Inner Lotus"
+    length: "2:18"
+    previewStart: "0:46"  # my choice, to confirm
+credits: []
+# Remove this line when the credits are complete
+creditsIncomplete: true

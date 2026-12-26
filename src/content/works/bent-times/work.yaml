@@ -1,0 +1,28 @@
+title: "Bent Times"
+order: 3
+kind: single
+# Example: 2026-02-14
+released:
+# Full web addresses, for example https://open.spotify.com/...
+links:
+  spotify:
+  bandcamp:
+  apple:
+  youtubeMusic:
+cover: ./cover.jpg
+loops: 1
+print: true
+humanMade: true
+length: "2:18"
+previewStart: "0:27"
+credits:
+  - role: madeBy
+    name: "Mete Akasha"
+  - role: performedBy
+    name: "Mete Akasha"
+  - role: instruments
+    name: { en: "Santur, acoustic drum set, double bass, piano, brass, sound design", tr: "Santur, akustik davul, kontrbas, piyano, bakır nefesliler, ses tasarımı" }
+  - role: artworkAndCover
+    name: "Mete Akasha"
+  - role: genre
+    name: { en: "Contemporary jazz, modern jazz", tr: "Çağdaş caz, modern caz" }

@@ -1,0 +1,1 @@
+“3.6.9,” evrenin prensipleriyle olan sembolik bağlantısından ilham alarak, dönüşüm ve aydınlanmanın ruhani özünü keşfediyor. Çocuksu vokalleri derin ve yankılı bir sub-bass ile birleştiren parça, kozmik yaratılışı ve uyanışı çağrıştıran dinamik bir kontrast yaratıyor.

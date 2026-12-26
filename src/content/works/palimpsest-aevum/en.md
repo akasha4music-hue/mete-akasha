@@ -1,0 +1,1 @@
+Palimpsest Aevum gathers five acoustic studio recordings for santur, tabla, cello and viola, performed in one take without electronic instruments or editorial reconstruction. Rooted in repetition, variation and chamber like listening, the album explores identity, memory, place and time through sound as a layered surface.

@@ -1,0 +1,1 @@
+A journey of transformation inspired by the ancient city’s layered history and the resilience of Damascus steel. This track explores the fusion of understanding and change, inviting listeners to embrace life’s complexities and discover new ways of being.

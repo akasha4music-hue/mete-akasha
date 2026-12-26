@@ -1,0 +1,1 @@
+“Via Soni Sacri” unites Mete Akasha and Libero Reina in a shared exploration of transcendent sound. Latin verses trace unseen paths through resonant frequencies, where ancient simplicity and layered depth converge. A timeless soundscape beyond geography, where harmonic structures and spiritual tones coalesce in an unprecedented musical dialogue.
